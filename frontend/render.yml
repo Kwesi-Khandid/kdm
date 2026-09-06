@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: kdm-frontend
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NITRO_PORT
+        value: 3000
+      - key: API_URL
+        value: https://kdm-backend.onrender.com

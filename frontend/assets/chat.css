@@ -1,0 +1,78 @@
+.chat-container {
+  max-width: 600px;
+  margin: auto; /* Centers the container */
+  background-color: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Renamed from .chat-input to avoid conflict with textarea's class */
+.chat-input-wrapper {
+  position: relative;
+  display: flex; /* Helps align the textarea and button */
+  align-items: flex-end; /* Align to bottom for multiline textarea */
+}
+
+/* Styles for the textarea itself */
+.chat-input-textarea { /* Renamed class for clarity */
+  width: 100%;
+  /* Combine padding for text and space for button */
+  padding: 10px 90px 10px 20px;
+  border: 2px solid #ccc;
+  border-radius: 30px;
+  outline: none;
+  font-size: 17px;
+  transition: border-color 0.3s;
+  /* Auto-grow specific styles */
+  resize: none; /* Disable manual resize handle */
+  overflow-y: hidden; /* Hide scrollbar until max-height is hit */
+  min-height: 40px; /* Adjust min-height to match padding + font-size for single line */
+  max-height: 120px; /* Max height for auto-grow (approx 4-5 lines) */
+  line-height: 1.4; /* Ensure consistent line spacing */
+  color: #333333;
+  background-color: transparent; /* Keep background transparent if needed for effects */
+}
+
+.chat-input-textarea:focus {
+  border-color: #007BFF;
+}
+
+/* Styles for the Send button */
+.chat-input-wrapper button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px 16px;
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 14px;
+}
+
+.chat-input-wrapper button:hover {
+  background-color: #0056b3;
+}
+
+.chat-input-wrapper button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  color: #888888;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 400px) {
+  .chat-input-textarea {
+    padding-right: 80px;
+    font-size: 14px;
+  }
+
+  .chat-input-wrapper button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

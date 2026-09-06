@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>User Reviews</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card: #fff;
+    --text: #111827;
+    --muted: #6b7280;
+    --accent: #fbbf24; /* star color */
+    --shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+
+  body {
+    margin: 0;
+    font: 16px/1.5 system-ui, sans-serif;
+    background: var(--bg);
+    padding: 40px 20px;
+  }
+
+  .reviews {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .review {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+
+  .review::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    bottom: -12px;
+    width: 20px;
+    height: 20px;
+    background: var(--card);
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    box-shadow: -3px 3px 6px rgba(0,0,0,0.05);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ddd;
+  }
+
+  .user {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .date {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .stars {
+    color: var(--accent);
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .text {
+    font-size: 15px;
+    color: var(--text);
+  }
+</style>
+</head>
+<body>
+  <section class="reviews">
+    <div class="review">
+      <div class="header">
+        <!-- <img src="https://i.pravatar.cc/40?img=1" alt="User avatar" class="avatar"> -->
+        <div>
+          <!-- <div class="user">Jane Doe</div> -->
+          <div class="date">Aug 17, 2025</div>
+        </div>
+      </div>
+      <!-- <div class="stars">★★★★★</div> -->
+      <div class="text">
+        The product quality is amazing! The material feels premium 
+        and delivery was super fast. Definitely recommend this shop.
+      </div>
+    </div>
+
+    <div class="review">
+      <div class="header">
+        <img src="https://i.pravatar.cc/40?img=2" alt="User avatar" class="avatar">
+        <div>
+          <div class="user">Michael Smith</div>
+          <div class="date">Aug 16, 2025</div>
+        </div>
+      </div>
+      <div class="stars">★★★★☆</div>
+      <div class="text">
+        Really good item overall. Slight delay in shipping but worth the wait.
+      </div>
+    </div>
+
+    <div class="review">
+      <div class="header">
+       
+        <div>
+          <div class="user">Sophia Lee</div>
+          <div class="date">Aug 15, 2025</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <div class="text">
+        Excellent experience! Customer service was very helpful when I had a question.
+      </div>
+    </div>
+
+    <div class="review">
+      <div class="header">
+        <img src="https://i.pravatar.cc/40?img=4" alt="User avatar" class="avatar">
+        <div>
+          <div class="user">Daniel Johnson</div>
+          <div class="date">Aug 14, 2025</div>
+        </div>
+      </div>
+      <div class="stars">★★★☆☆</div>
+      <div class="text">
+        Product was okay, but packaging could be improved. Still satisfied overall.
+      </div>
+    </div>
+
+    <div class="review">
+      <div class="header">
+        <img src="https://i.pravatar.cc/40?img=5" alt="User avatar" class="avatar">
+        <div>
+          <div class="user">Emily Carter</div>
+          <div class="date">Aug 13, 2025</div>
+        </div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <div class="text">
+        Absolutely love it! Will be buying again soon. Highly recommended seller.
+      </div>
+    </div>
+  </section>
+</body>
+
+</html>
