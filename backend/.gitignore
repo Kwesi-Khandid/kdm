@@ -159,3 +159,25 @@ sql.txt
 # Certificates / private keys
 *.pem
 *.key
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database backups
+*.sql
+*.sql.gz
+*.dump
+*.pem
+
+# iPhone firmware
+*.ipsw
+*.ipsw.lock
+
+# Dependencies
+node_modules/
+
+# Nuxt
+.nuxt/
+.output/
