@@ -149,3 +149,13 @@ sql.txt
 
 # Uncomment ONLY if you want to ignore ALL SQL files
 # *.sql
+
+# Database dumps / sensitive files
+dump.sql
+mysql.sql
+sct.txt
+sql.txt
+
+# Certificates / private keys
+*.pem
+*.key

@@ -1,17 +1,39 @@
-require("dotenv").config({path:"../"});
-const{google} = require("googleapis");
-const {db}= require("./conn");
+const { google } = require("googleapis");
 
-const deleteDriveImage= async(fileIds,auth)=>{
-const drive = google.drive({ version: "v3", auth });
+const deleteDriveImage = async (fileIds, auth) => {
+  if (!auth) {
+    return { success: false, deleted: [], failed: [], error: "Missing auth client" };
+  }
 
-try{
-await Promise.all(
-    fileIds.map((id)=>drive.files.delete({fileId: id}))
-)
-}catch(error){
-    console.error("Error deleting images", error)
-}
-}
+  const ids = (Array.isArray(fileIds) ? fileIds : [fileIds]).filter(Boolean);
+  if (ids.length === 0) {
+    return { success: true, deleted: [], failed: [] };
+  }
 
-module.exports=deleteDriveImage
+  const drive = google.drive({ version: "v3", auth });
+
+  const results = await Promise.allSettled(
+    ids.map((fileId) => drive.files.delete({ fileId }))
+  );
+
+  const deleted = [];
+  const failed = [];
+
+  results.forEach((result, index) => {
+    const fileId = ids[index];
+    if (result.status === "fulfilled") {
+      deleted.push(fileId);
+    } else {
+      console.error(`Error deleting Drive image ${fileId}:`, result.reason);
+      failed.push({ fileId, error: result.reason?.message || String(result.reason) });
+    }
+  });
+
+  return {
+    success: failed.length === 0,
+    deleted,
+    failed,
+  };
+};
+
+module.exports = deleteDriveImage;
